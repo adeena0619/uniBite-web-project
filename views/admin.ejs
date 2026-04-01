@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniBite Admin Panel</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="admin-page">
+    <header class="admin-header">
+      <div class="admin-header-overlay"></div>
+
+      <div class="admin-header-content">
+        <div class="brand-text">
+          <p class="brand-kicker">De Montfort University</p>
+          <h1>UniBite Admin Panel</h1>
+          <p class="brand-subtitle">Live kitchen and order management</p>
+        </div>
+
+        <div class="header-badge">Live Orders</div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="dashboard-top">
+        <div class="stat-card">
+          <p class="stat-label">Active Orders</p>
+          <h2 id="activeOrdersCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">System Status</p>
+          <h2>🟢 Live</h2>
+        </div>
+      </section>
+
+      <section class="orders-section">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Operations</p>
+            <h2>Incoming Orders</h2>
+          </div>
+          <p class="section-note">Completed orders disappear automatically</p>
+        </div>
+
+        <div id="ordersGrid" class="orders-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem('loggedInUser'));
+
+    if (!user || String(user.role || '').toLowerCase() !== 'admin') {
+      alert('Access denied');
+      window.location.href = '/login';
+    }
+
+    async function loadOrders() {
+      try {
+        const res = await fetch('/api/admin/orders', {
+          headers: {
+            'user': JSON.stringify(user)
+          }
+        });
+
+        if (!res.ok) {
+          const error = await res.json().catch(() => ({ message: 'Failed to load orders' }));
+          throw new Error(error.message);
+        }
+
+        const data = await res.json();
+        const ordersGrid = document.getElementById('ordersGrid');
+        const activeOrdersCount = document.getElementById('activeOrdersCount');
+
+        ordersGrid.innerHTML = '';
+        activeOrdersCount.textContent = data.length;
+
+        if (!data.length) {
+          ordersGrid.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">🍽️</div>
+              <h3>No active orders</h3>
+              <p>New orders will appear here automatically.</p>
+            </div>
+          `;
+          return;
+        }
+
+        data.forEach(order => {
+          const statusClass =
+            order.status === 'Pending' ? 'status-pending' :
+            order.status === 'Preparing' ? 'status-preparing' :
+            order.status === 'Ready' ? 'status-ready' :
+            order.status === 'Completed' ? 'status-completed' :
+            'status-default';
+
+          const statusEmoji =
+            order.status === 'Pending' ? '🧾' :
+            order.status === 'Preparing' ? '👨‍🍳' :
+            order.status === 'Ready' ? '🔔' :
+            order.status === 'Completed' ? '✅' :
+            '⏳';
+
+          const card = document.createElement('div');
+          card.className = 'order-card';
+          card.id = `order-card-${order.id}`;
+
+          card.innerHTML = `
+            <div class="order-top">
+              <div class="order-id-wrap">
+                <p class="order-label">Order ID</p>
+                <h3>#${order.id}</h3>
+              </div>
+              <span class="status-badge ${statusClass}">${statusEmoji} ${order.status}</span>
+            </div>
+
+            <div class="order-details">
+              <div class="detail-row">
+                <span>Customer</span>
+                <strong>${order.name || 'Guest'}</strong>
+              </div>
+              <div class="detail-row">
+                <span>Total</span>
+                <strong>AED ${order.total_amount}</strong>
+              </div>
+              <div class="detail-row">
+                <span>Created</span>
+                <strong>${new Date(order.created_at).toLocaleString()}</strong>
+              </div>
+            </div>
+
+            <div class="order-actions">
+              <label for="status-${order.id}">Update Status</label>
+              <select id="status-${order.id}" onchange="updateStatus(${order.id}, this.value)">
+                <option value="">Change status</option>
+                <option value="Pending" ${order.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Preparing" ${order.status === 'Preparing' ? 'selected' : ''}>Preparing</option>
+                <option value="Ready" ${order.status === 'Ready' ? 'selected' : ''}>Ready</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          `;
+
+          ordersGrid.appendChild(card);
+        });
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function updateStatus(orderId, status) {
+      if (!status) return;
+
+      try {
+        const res = await fetch('/api/admin/update-status', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'user': JSON.stringify(user)
+          },
+          body: JSON.stringify({ orderId, status })
+        });
+
+        const result = await res.json();
+
+        if (!res.ok || !result.success) {
+          throw new Error(result.message || 'Failed to update order status');
+        }
+
+        if (status === 'Completed') {
+          const card = document.getElementById(`order-card-${orderId}`);
+          if (card) card.remove();
+
+          const countEl = document.getElementById('activeOrdersCount');
+          countEl.textContent = Math.max(0, Number(countEl.textContent) - 1);
+
+          if (!document.querySelector('.order-card')) {
+            document.getElementById('ordersGrid').innerHTML = `
+              <div class="empty-state">
+                <div class="empty-icon">🍽️</div>
+                <h3>No active orders</h3>
+                <p>New orders will appear here automatically.</p>
+              </div>
+            `;
+          }
+        } else {
+          loadOrders();
+        }
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    loadOrders();
+    setInterval(loadOrders, 3000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBite Kiosk - Checkout</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/checkout.css">
+</head>
+<body>
+    <div class="checkout-page">
+        <header class="checkout-header">
+            <div class="header-left">
+                <div class="brand-badge">UB</div>
+                <div>
+                    <h1 class="logo">UniBite Kiosk</h1>
+                    <p class="subtitle">Checkout</p>
+                </div>
+            </div>
+
+            <div class="header-chip">Step 1 of 2</div>
+        </header>
+        
+        <main class="checkout-layout">
+            <section class="order-summary">
+                <div class="section-head">
+                    <p class="section-kicker">Review</p>
+                    <h3>Order Summary</h3>
+                </div>
+
+                <div id="order-details" class="summary-content"></div>
+                <div class="summary-meta">
+                    <p id="order-type"></p>
+                    <p id="subtotal"></p>
+                </div>
+            </section>
+            
+            <section class="customer-details">
+                <div class="section-head">
+                    <p class="section-kicker">Details</p>
+                    <h3>Customer Information</h3>
+                </div>
+
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                    </div>
+                    
+                    <button type="submit" class="btn confirm-btn">Confirm and Proceed</button>
+                </form>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <p>&copy; 2026 UniBite Kiosk. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <script src="/js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: black;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* Centered layout */
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+/* Order type card */
+.card {
+    background: rgba(20, 20, 20, 0.9);
+    padding: 50px;
+    border-radius: 18px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 40px rgba(255, 0, 80, 0.2);
+    width: min(100%, 560px);
+}
+
+/* Heading */
+.title {
+    color: #ff4d6d;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 30px;
+}
+
+/* Choice buttons */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Order buttons */
+.btn {
+    padding: 18px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    min-width: 140px;
+}
+
+/* Eat-in button */
+.eat-in {
+     background: #111;
+    color: white;
+    border: 1px solid #ff4d6d;
+}
+
+.eat-in:hover {
+    background: #e63b5c;
+}
+
+/* Take-away button */
+.take-away {
+    background: #111;
+    color: white;
+    border: 1px solid #ff4d6d;
+}
+
+.take-away:hover {
+    background: #ff4d6d;
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 20px;
+    }
+
+    .card {
+        width: 100%;
+        padding: 32px 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        min-width: 0;
+    }
+}

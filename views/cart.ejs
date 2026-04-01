@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBite Kiosk - Cart</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/cart.css">
+</head>
+<body>
+    <div class="cart-page">
+        <header class="cart-header">
+            <div class="header-left">
+                <div class="brand-badge">UB</div>
+                <div>
+                    <h1 class="logo">UniBite Kiosk</h1>
+                    <p class="subtitle">Review Your Order</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-chip">Cart</div>
+            </div>
+        </header>
+        
+        <main class="cart-layout">
+            <section class="cart-main">
+                <div class="section-head">
+                    <div>
+                        <p class="section-kicker">Order details</p>
+                        <h2>Your Cart</h2>
+                    </div>
+                </div>
+
+                <div id="order-type" class="order-type"></div>
+
+                <div id="cart-items" class="cart-items">
+                    <!-- Cart items -->
+                </div>
+            </section>
+
+            <aside class="summary-panel">
+                <div class="summary-card">
+                    <p class="section-kicker">Summary</p>
+                    <h3>Order Summary</h3>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong>AED <span id="subtotal">0</span></strong>
+                    </div>
+
+                    <div class="summary-actions">
+                        <a href="/menu" class="btn btn-secondary">Back to Menu</a>
+                        <a href="/checkout" class="btn btn-primary">Proceed to Checkout</a>
+                    </div>
+                </div>
+            </aside>
+        </main>
+        
+        <footer class="footer">
+            <p>&copy; 2026 UniBite Kiosk. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <script src="/js/cart.js"></script>
+</body>
+</html>

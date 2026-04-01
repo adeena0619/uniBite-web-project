@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: rgb(0, 0, 0);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+.bg-logo {
+    position: fixed;
+    inset: 0;
+    background-image: url("/images/dmu-logo.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 75%;
+    opacity: 0.50;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Centered layout */
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+/* Register card */
+.card {
+    background: rgba(20, 20, 20, 0.393);
+    padding: 40px;
+    width: min(100%, 350px);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    opacity: 0.95;
+    box-shadow: 0 0 30px rgba(255, 0, 80, 0.2);
+}
+
+/* Heading */
+.title {
+    color: #ff4d6d;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+/* Form fields */
+.form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #111;
+    color: white;
+    outline: none;
+}
+
+.form input:focus {
+    border: 1px solid #ff4d6d;
+}
+
+/* Submit button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #ff4d6d;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e63b5c;
+}
+
+/* Status message */
+#register-message {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* Switch link */
+.switch {
+    margin-top: 15px;
+    color: #aaa;
+}
+
+.switch a {
+    color: #ff4d6d;
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .bg-logo {
+        background-size: 95%;
+        opacity: 0.2;
+    }
+
+    .container {
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .card {
+        margin: auto 0;
+        padding: 28px 20px;
+        border-radius: 18px;
+    }
+}

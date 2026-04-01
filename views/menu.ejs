@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBite Kiosk - Menu</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/menu.css">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="brand-section">
+            <div class="brand-badge">UB</div>
+            <div>
+                <div class="logo">UniBite Kiosk</div>
+                <div class="logo-subtitle">Self Ordering Station</div>
+            </div>
+        </div>
+
+        <div class="page-title-wrap">
+            <p class="page-kicker">Touch to order</p>
+            <h1 class="page-title">Choose Your Meal</h1>
+        </div>
+
+        <div class="cart-count-card">
+            <span class="cart-label">Cart</span>
+            <span class="cart-number"><span id="cart-count">0</span> items</span>
+        </div>
+    </header>
+    
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <p c <h3>Categories</h3>
+            </div>
+
+            <div class="category-list">
+                <button class="category-btn active" data-category="Breakfast">Breakfast</button>
+                <button class="category-btn" data-category="Lunch">Lunch</button>
+                <button class="category-btn" data-category="Dinner">Dinner</button>
+                <button class="category-btn" data-category="Café">Café</button>
+                <button class="category-btn" data-category="Beverages">Beverages</button>
+                <button class="category-btn" data-category="Desserts">Desserts</button>
+            </div>
+            <p class="sidebar-kicker">Browse</p>
+        </aside>
+        
+        <main class="main-content">
+            <div class="main-content-header">
+                <div>
+                    <p class="section-kicker">Fresh picks</p>
+                    <h2 class="section-title">Menu Items</h2>
+                </div>
+                <div class="menu-note">Tap an item to add it to your cart</div>
+            </div>
+
+            <div id="menu-items" class="menu-grid">
+            </div>
+        </main>
+        
+        <aside class="cart-panel">
+            <div class="cart-panel-inner">
+                <div class="cart-panel-header">
+                    <p class="section-kicker">Order</p>
+                   <h3>Cart Summary</h3>
+                </div>
+
+                <div class="cart-summary-row">
+                    <span>Items</span>
+                    <strong id="cart-items-count">0</strong>
+                </div>
+
+                <div class="cart-summary-row">
+                    <span>Subtotal</span>
+                    <strong>AED <span id="cart-subtotal">0</span></strong>
+                </div>
+
+                <a href="/cart" class="checkout-btn">Go to Checkout</a>
+            </div>
+        </aside>
+    </div>
+ <h3>Ca
+    <script>
+      const dbMenuItems = <%- JSON.stringify(menuItems || []) %>;
+    </script>
+    <script src="/js/menu.js"></script>
+</body>
+</html>

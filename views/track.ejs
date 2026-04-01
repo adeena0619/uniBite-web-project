@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniBite Kiosk - Track Order</title>
+  <link rel="stylesheet" href="/css/global.css" />
+  <link rel="stylesheet" href="/css/track.css" />
+</head>
+<body>
+  <div class="track-page">
+    <main class="track-card">
+      <div class="track-icon" id="trackIcon">⏳</div>
+
+      <p class="section-kicker">Live Order Tracking</p>
+      <h1 class="track-title">Track Your Order</h1>
+
+      <div class="order-id-box">
+        Order ID: <span id="orderId"></span>
+      </div>
+
+      <h2 id="statusText" class="status-text">Loading...</h2>
+      <p id="statusMessage" class="status-message">Checking latest order status...</p>
+
+      <button class="btn track-btn" onclick="window.location.href='/start'">
+        Start New Order
+      </button>
+    </main>
+  </div>
+
+  <script>
+    const orderId = localStorage.getItem('lastOrderId');
+
+    if (!orderId) {
+      alert('No order found');
+      window.location.href = '/';
+    }
+
+    document.getElementById('orderId').innerText = orderId;
+
+    async function loadOrderStatus() {
+      try {
+        const res = await fetch(`/api/order/${orderId}`);
+        const order = await res.json();
+
+        if (!res.ok || !order.id) {
+          throw new Error(order.message || 'Order not found');
+        }
+
+        let emoji = '⏳';
+        let message = 'Checking latest order status...';
+        let colorClass = 'status-default';
+
+        if (order.status === 'Pending') {
+          emoji = '🧾';
+          message = 'Order received. We are getting started.';
+          colorClass = 'status-pending';
+        } else if (order.status === 'Preparing') {
+          emoji = '👨‍🍳';
+          message = 'Our chefs are preparing your food.';
+          colorClass = 'status-preparing';
+        } else if (order.status === 'Ready') {
+          emoji = '🔔';
+          message = 'Your order is ready for pickup!';
+          colorClass = 'status-ready';
+        } else if (order.status === 'Completed') {
+          emoji = '✅';
+          message = 'Order completed. Enjoy your meal!';
+          colorClass = 'status-completed';
+        }
+
+        document.getElementById('trackIcon').innerText = emoji;
+
+        const statusEl = document.getElementById('statusText');
+        statusEl.innerText = `${emoji} ${order.status}`;
+        statusEl.className = `status-text ${colorClass}`;
+
+        document.getElementById('statusMessage').innerText = message;
+      } catch (err) {
+        document.getElementById('trackIcon').innerText = '⚠️';
+
+        const statusEl = document.getElementById('statusText');
+        statusEl.innerText = 'Error';
+        statusEl.className = 'status-text status-default';
+
+        document.getElementById('statusMessage').innerText = err.message;
+      }
+    }
+
+    loadOrderStatus();
+    setInterval(loadOrderStatus, 3000);
+  </script>
+</body>
+</html>

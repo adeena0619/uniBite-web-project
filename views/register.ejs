@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+
+    <!-- Background logo -->
+    <div class="bg-logo"></div>
+
+    <div class="container">
+        <div class="card">
+            <h1 class="title">Create Account</h1>
+            <p class="subtitle">Join the Kiosk System</p>
+
+            <form id="register-form" class="form">
+                
+                <input type="text" id="fullName" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+                <button type="submit">Register</button>
+                <p id="register-message"></p>
+
+            </form>
+
+            <p class="switch">
+                Already have an account? <a href="/login">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const registerForm = document.getElementById('register-form');
+        const registerMessage = document.getElementById('register-message');
+
+        registerForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fullName,
+                        email,
+                        password,
+                        confirmPassword
+                    })
+                });
+
+                const result = await response.json();
+
+                registerMessage.textContent = result.message;
+
+                if (result.success) {
+                    registerMessage.style.color = '#ff4d6d';
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 1200);
+                } else {
+                    registerMessage.style.color = 'red';
+                }
+            } catch (error) {
+                registerMessage.textContent = 'Something went wrong. Please try again.';
+                registerMessage.style.color = 'red';
+            }
+        });
+    </script>
+
+</body>
+</html>

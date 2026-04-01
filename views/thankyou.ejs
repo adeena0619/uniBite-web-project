@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniBite Kiosk - Thank You</title>
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/thankyou.css">
+</head>
+<body>
+    <div class="thankyou-page">
+        <main class="thankyou-card">
+            <div class="success-badge">✓</div>
+
+            <p class="section-kicker">Order Confirmed</p>
+            <h2 class="thank-you">Thank you for your order!</h2>
+            <p class="message">Your order has been placed successfully.</p>
+            
+            <div class="order-info">
+                <p id="order-type"></p>
+                <p id="payment-method"></p>
+            </div>
+            
+            <div class="button-group">
+                <button class="btn thankyou-btn" onclick="goToTrackOrder()">Track My Order</button>
+                <button class="btn thankyou-btn secondary-btn" onclick="startNewOrder()">Start New Order</button>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/js/thankyou.js"></script>
+</body>
+</html>
